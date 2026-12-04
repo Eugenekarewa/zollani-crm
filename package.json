@@ -1,0 +1,17 @@
+{
+  "name": "zollani-tech-crm",
+  "version": "1.0.0",
+  "description": "Customer Relationship Management, Inventory & Operations System for Zollani Tech Limited",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tests/api.test.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "dependencies": {
+    "pg": "^8.23.1"
+  }
+}
