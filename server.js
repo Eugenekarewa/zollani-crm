@@ -3,7 +3,7 @@ import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { handleApiRequest } from './src/api.js';
-import { initDatabase } from './src/db.js';
+import { getDatabase, initDatabase } from './src/db.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.join(__dirname, 'public');
@@ -42,6 +42,11 @@ export async function handleCrmRequest(db, req, res) {
     'Content-Type': MIME_TYPES[ext] || 'application/octet-stream',
   });
   fs.createReadStream(targetFile).pipe(res);
+}
+
+export default async function handler(req, res) {
+  const db = await getDatabase();
+  return handleCrmRequest(db, req, res);
 }
 
 export async function createCrmServer(dbPath = path.join(__dirname, 'data', 'zollani-crm.db')) {
